@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArcReel Demo · 演示证据（示例内容）</title>
+<link rel="stylesheet" href="styles.css?v=2">
+<style>
+  .evidence-wrap{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
+  .ev-head h1{font-size:26px;margin:0 0 6px}
+  .ev-head p{color:#93a4c8;margin:0 0 18px;font-size:14px}
+  .ev-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .btn-ev{display:inline-block;padding:9px 16px;border-radius:8px;background:#3b6ef5;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+  .btn-ev.ghost{background:#1b2436;color:#cfd9f2;border:1px solid #2c3a55}
+  .ev-sec{margin:0 0 34px}
+  .ev-sec h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .ev-sec .sub{color:#8496bb;font-size:13px;margin:0 0 14px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #34456b;color:#9fb4e0}
+  .tag.real{border-color:#2f6b4f;color:#69d3a4;background:rgba(47,107,79,.18)}
+  .tag.proto{border-color:#6b5a2f;color:#e0c36a;background:rgba(107,90,47,.18)}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  figure{margin:0;background:#111a2b;border:1px solid #23314e;border-radius:10px;overflow:hidden}
+  figure img{width:100%;display:block;background:#0b0f16}
+  figcaption{padding:9px 12px;font-size:12.5px;color:#9fb0d4}
+  video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+  .note{color:#8496bb;font-size:12.5px;line-height:1.7;background:#0f1727;border:1px solid #223050;border-radius:10px;padding:14px 16px}
+  .note code{background:#182338;padding:1px 6px;border-radius:4px;font-size:12px}
+  .note li{margin:4px 0}
+  a{color:#6ea8fe}
+</style>
+</head>
+<body>
+<div class="evidence-wrap">
+
+  <div class="ev-head">
+    <h1>ArcReel Demo · 演示证据</h1>
+    <p>两部分：① 真實 ArcReel 部署（read-only 內置 demo project）嘅實機截圖＋walkthrough；② 獨立靜態可點擊原型嘅完整 click-path 截圖＋walkthrough。全部內容為示例，冇調用任何供應商 API、冇產生費用。</p>
+    <div class="ev-actions">
+      <a class="btn-ev" href="index.html">▶ 開啟可點擊原型</a>
+      <a class="btn-ev ghost" href="https://github.com/hkteddychan/ArcReel" target="_blank" rel="noopener">ArcReel 原始碼</a>
+    </div>
+  </div>
+
+  <section class="ev-sec">
+    <h2>① 真實 ArcReel 部署 <span class="tag real">實機 · read-only demo project</span></h2>
+    <p class="sub">本地跑 <code>uvicorn server.app:app</code>（隔離資料目錄、<code>AUTH_ENABLED=false</code>），內置 <code>onboarding_demo</code> 專案係「Alice's Adventures in Wonderland」：8 集、4 角色、3 場景、3 道具。</p>
+    <div class="grid">
+      <figure>
+        <video controls preload="metadata" poster="media/real-demo-01-projects.png">
+          <source src="media/real-demo-walkthrough.webm" type="video/webm">
+        </video>
+        <figcaption>真實部署 walkthrough（66 秒）：專案總覽 → 角色 → 第 1 集分鏡＋Prompt</figcaption>
+      </figure>
+      <figure>
+        <img src="media/real-demo-01-projects.png" alt="真實部署：專案總覽" loading="lazy">
+        <figcaption>專案總覽：Demo · Read-only，0/8 集已生成</figcaption>
+      </figure>
+      <figure>
+        <img src="media/real-demo-02-characters.png" alt="真實部署：角色" loading="lazy">
+        <figcaption>角色：Alice／White Rabbit／Cheshire Cat／Queen of Hearts</figcaption>
+      </figure>
+      <figure>
+        <img src="media/real-demo-03-episode-shots.png" alt="真實部署：第 1 集分鏡" loading="lazy">
+        <figcaption>第 1 集「Down the Rabbit-Hole」：6 個 shot、0:33、每格 Prompt 可展開</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ev-sec">
+    <h2>② 可點擊靜態原型 <span class="tag proto">原型 · 示例內容 · 零 API · 零費用</span></h2>
+    <p class="sub">單一 HTML/CSS/JS 四檔，模仿 ArcReel 真實 UI 語言；內容用 ArcReel README 公開案例《入職地府後投訴鬼都是我老客戶》。可完整行：項目 → 分集 → 腳本分鏡 → 生成檔位（報價）→ 剪輯時間線 → 出片（成片／剪映草稿）→ 角色一致性。</p>
+    <div class="grid">
+      <figure>
+        <video controls preload="metadata" poster="media/proto-01-projects.png">
+          <source src="media/prototype-walkthrough.webm" type="video/webm">
+        </video>
+        <figcaption>原型 click-path walkthrough（40 秒）</figcaption>
+      </figure>
+      <figure>
+        <img src="media/proto-01-projects.png" alt="原型：項目列表" loading="lazy">
+        <figcaption>項目列表：3 個示例項目（劇集／旁白／廣告）</figcaption>
+      </figure>
+      <figure>
+        <img src="media/proto-02-episode-script.png" alt="原型：第 1 集腳本時間線" loading="lazy">
+        <figcaption>第 1 集腳本時間線：8 個 shot、提示詞、@資產引用、已生成／待生成</figcaption>
+      </figure>
+      <figure>
+        <img src="media/proto-03-edit-timeline.png" alt="原型：剪輯時間線" loading="lazy">
+        <figcaption>剪輯時間線：8 段片段 76 秒、旁白分組、字幕、BGM</figcaption>
+      </figure>
+      <figure>
+        <img src="media/proto-04-export-modal.png" alt="原型：出片 modal" loading="lazy">
+        <figcaption>出片：成片／剪映草稿、帶旁白、燒入字幕、渲染成片</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ev-sec">
+    <h2>③ 點樣自己跑</h2>
+    <div class="note">
+      <strong>原型（本頁／index.html）</strong>
+      <ul>
+        <li>直接用瀏覽器開 <code>arcreel-demo/index.html</code>，或 <code>python3 -m http.server 8767 --directory arcreel-demo</code>。</li>
+        <li>零依賴、零網絡請求；資料全部喺 <code>data.js</code>。</li>
+      </ul>
+      <strong>真實 ArcReel</strong>
+      <ul>
+        <li>clone <code>hkteddychan/ArcReel</code> → <code>uv run uvicorn server.app:app --port 1241</code>。</li>
+        <li>內置 demo project 係 read-only（<code>onboarding_demo</code>），唔會產生費用。</li>
+        <li>真實剪輯視圖需要一條 edit timeline，demo project 冇提供，所以原型的剪輯／出片部分以靜態原型呈現。</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

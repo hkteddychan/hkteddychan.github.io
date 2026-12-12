@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArcReel · 可点击原型（示例内容）</title>
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 17c0-7 5.4-12 12-12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M8.5 17c0-4 3.2-7 7.5-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+        <circle cx="17.5" cy="17" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">ArcReel</span>
+      <span class="proto-badge" title="静态原型，示例内容，不连接真实服务">原型</span>
+    </div>
+    <nav class="side-nav" aria-label="主导航">
+      <a href="#/app/projects" data-nav="projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+        <span>项目</span>
+      </a>
+      <a href="#/app/assets" data-nav="assets">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5 19l5-5 4 4 3-3 2 2"/></svg>
+        <span>资产库</span>
+      </a>
+      <a href="#/app/settings" data-nav="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        <span>设置</span>
+      </a>
+    </nav>
+    <div class="side-foot">
+      <p class="side-foot-note">开源、自托管的 AI 视频生产工作台</p>
+      <p class="side-foot-note muted">静态原型 · 全部为示例内容 · 不调用 API、不产生费用</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div class="topbar-right">
+        <span class="pill pill-warn" id="proto-pill" title="此页面为静态原型：数据为示例，按钮只做界面演示，不调用供应商、不产生费用">示例内容 · 不产生费用</span>
+      </div>
+    </header>
+    <main class="content" id="content" tabindex="-1">
+      <!-- views rendered by app.js -->
+    </main>
+  </div>
+</div>
+
+<!-- 新建项目向导 -->
+<dialog id="dlg-wizard" class="dlg dlg-wide" aria-labelledby="wizard-title">
+  <form method="dialog" id="wizard-form">
+    <h2 class="dlg-title" id="wizard-title">新建项目</h2>
+    <p class="dlg-sub">创建步骤：创作类型 → 灵感 → 画风与时长</p>
+
+    <fieldset class="wizard-block">
+      <legend>创作类型</legend>
+      <p class="hint">创作类型决定脚本的组织方式，创建后不能更改。</p>
+      <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="创作类型">
+        <button type="button" class="mode-card is-active" data-mode="drama" role="radio" aria-checked="true">
+          <span class="mode-badge">剧情演绎 16:9</span>
+          <strong>剧情演绎</strong>
+          <span class="mode-desc">角色对话与剧情推动画面。适合小说改编等故事型内容。</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="narration" role="radio" aria-checked="false">
+          <span class="mode-badge">旁白/解说 9:16</span>
+          <strong>旁白/解说</strong>
+          <span class="mode-desc">一条旁白贯穿整集，画面跟随旁白推进。适合解说、纪实与知识类内容。</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="ad" role="radio" aria-checked="false">
+          <span class="mode-badge">广告/带货 16:9</span>
+          <strong>广告/带货</strong>
+          <span class="mode-desc">单条成片，按目标总时长规划分镜，每个分镜带口播文案。适合带货与创意短片。</span>
+        </button>
+      </div>
+    </fieldset>
+
+    <div class="wizard-block">
+      <label class="field-label" for="w-name">项目名称</label>
+      <input class="input" id="w-name" value="《入职地府后投诉鬼都是我老客户》（示例）">
+      <label class="field-label" for="w-brief">创作灵感 <span class="muted">（示例文本，可改）</span></label>
+      <textarea class="input textarea" id="w-brief" rows="4">陈默猝死后来到地府，发现连阴间也要走客服流程。他入职「投诉受理科」，发现来投诉的鬼全是自己生前的老客户……（示例创作灵感）</textarea>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="w-style">画风</label>
+          <input class="input" id="w-style" value="国漫厚涂 · 暗色地府美学（示例）">
+        </div>
+        <div>
+          <label class="field-label">画面比例</label>
+          <div class="seg" id="w-ratio" role="radiogroup" aria-label="画面比例">
+            <button type="button" class="seg-item" data-ratio="9:16" role="radio" aria-checked="false">竖屏 9:16</button>
+            <button type="button" class="seg-item is-active" data-ratio="16:9" role="radio" aria-checked="true">横屏 16:9</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="w-duration">单集目标时长</label>
+          <select class="input" id="w-duration">
+            <option>60 秒</option>
+            <option selected>90 秒</option>
+            <option>120 秒</option>
+            <option>自动（由 AI 按内容把握）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn" data-action="close-wizard">取消</button>
+      <button type="button" class="btn btn-primary" data-action="create-project">创建项目</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 批量生成确认（档位与费用） -->
+<dialog id="dlg-batch" class="dlg" aria-labelledby="batch-title">
+  <h2 class="dlg-title" id="batch-title">确认批量生成的时长档位</h2>
+  <p class="dlg-sub" id="batch-intro"></p>
+  <div id="batch-table"></div>
+  <p class="hint">视频按显示的供应商档位生成，事后不做裁剪。确认之前不会创建任何任务。</p>
+  <p class="hint warn-hint" id="batch-cost-note"></p>
+  <div class="dlg-actions">
+    <button type="button" class="btn" data-action="close-batch">取消</button>
+    <button type="button" class="btn btn-primary" data-action="confirm-batch">确认这些档位</button>
+  </div>
+</dialog>
+
+<!-- 出片 -->
+<dialog id="dlg-render" class="dlg" aria-labelledby="render-title">
+  <h2 class="dlg-title" id="render-title">出片 · 完整版</h2>
+  <p class="dlg-sub">选择这一版剪辑时间线的交付物。</p>
+
+  <fieldset class="wizard-block">
+    <legend>交付物</legend>
+    <div class="mode-grid mode-grid-2" role="radiogroup" aria-label="交付物">
+      <button type="button" class="mode-card is-active" data-render="final" role="radio" aria-checked="true">
+        <strong>成片</strong>
+        <span class="mode-desc">渲染为 MP4 视频，可以直接发布。</span>
+      </button>
+      <button type="button" class="mode-card" data-render="draft" role="radio" aria-checked="false">
+        <strong>剪映草稿</strong>
+        <span class="mode-desc">在剪映里打开，继续精修。</span>
+      </button>
+    </div>
+  </fieldset>
+
+  <div id="render-draft-fields" class="wizard-block is-hidden">
+    <div class="field-row">
+      <div>
+        <label class="field-label" for="r-jy-version">剪映版本</label>
+        <select class="input" id="r-jy-version">
+          <option>剪映 6.0 及以上（推荐）</option>
+          <option>剪映 5.x</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="r-jy-path">剪映草稿目录</label>
+        <input class="input" id="r-jy-path" value="/Users/teddy/Movies/JianyingPro/Drafts（示例）">
+      </div>
+    </div>
+    <p class="hint">下载时才按这里的目录和剪映版本生成草稿，同一份草稿换台电脑下载也能用。在剪映的「设置 → 草稿位置」可以查看目录。</p>
+  </div>
+
+  <div class="field-row">
+    <div>
+      <label class="field-label">旁白版本</label>
+      <div class="seg" role="radiogroup" aria-label="旁白版本">
+        <button type="button" class="seg-item is-active" data-narr="with" role="radio" aria-checked="true">带旁白</button>
+        <button type="button" class="seg-item" data-narr="without" role="radio" aria-checked="false">不带旁白</button>
+      </div>
+    </div>
+    <div class="check-line">
+      <label><input type="checkbox" id="r-burn-sub" checked> 烧入字幕</label>
+      <p class="hint">字幕直接画进视频画面，播放时无法关闭。</p>
+    </div>
+  </div>
+
+  <div class="render-status" id="render-status">
+    <span class="dot dot-good"></span> 第 1 版 · 已是最新
+  </div>
+
+  <div class="dlg-actions">
+    <button type="button" class="btn" data-action="close-render">关闭</button>
+    <button type="button" class="btn btn-primary" id="render-submit">渲染成片</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
