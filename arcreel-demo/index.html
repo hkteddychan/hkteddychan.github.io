@@ -54,29 +54,66 @@
 <!-- 新建项目向导 -->
 <dialog id="dlg-wizard" class="dlg dlg-wide" aria-labelledby="wizard-title">
   <form method="dialog" id="wizard-form">
-    <h2 class="dlg-title" id="wizard-title">新建项目</h2>
-    <p class="dlg-sub">创建步骤：创作类型 → 灵感 → 画风与时长</p>
+    <h2 class="dlg-title" id="wizard-title">新建项目 · 灵活内容线</h2>
+    <p class="dlg-sub">创建步骤：内容类型 → 故事线模板 → 灵感与焦点 → 画风与时长</p>
 
     <fieldset class="wizard-block">
-      <legend>创作类型</legend>
-      <p class="hint">创作类型决定脚本的组织方式，创建后不能更改。</p>
-      <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="创作类型">
-        <button type="button" class="mode-card is-active" data-mode="drama" role="radio" aria-checked="true">
+      <legend>内容类型（做什么内容）</legend>
+      <p class="hint">内容类型决定默认比例、画风与资产线索；故事线模板决定镜头怎样铺陈。两样都可以改。</p>
+      <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="内容类型">
+        <button type="button" class="mode-card is-active" data-type="drama" role="radio" aria-checked="true">
           <span class="mode-badge">剧情演绎 16:9</span>
           <strong>剧情演绎</strong>
           <span class="mode-desc">角色对话与剧情推动画面。适合小说改编等故事型内容。</span>
         </button>
-        <button type="button" class="mode-card" data-mode="narration" role="radio" aria-checked="false">
+        <button type="button" class="mode-card" data-type="narration" role="radio" aria-checked="false">
           <span class="mode-badge">旁白/解说 9:16</span>
           <strong>旁白/解说</strong>
           <span class="mode-desc">一条旁白贯穿整集，画面跟随旁白推进。适合解说、纪实与知识类内容。</span>
         </button>
-        <button type="button" class="mode-card" data-mode="ad" role="radio" aria-checked="false">
+        <button type="button" class="mode-card" data-type="ad" role="radio" aria-checked="false">
           <span class="mode-badge">广告/带货 16:9</span>
           <strong>广告/带货</strong>
           <span class="mode-desc">单条成片，按目标总时长规划分镜，每个分镜带口播文案。适合带货与创意短片。</span>
         </button>
+        <button type="button" class="mode-card" data-type="stock" role="radio" aria-checked="false">
+          <span class="mode-badge">股评 9:16</span>
+          <strong>股票评论</strong>
+          <span class="mode-desc">行情 → 板块 → 基本面 → 技术面 → 催化剂 → 风险 → 情景 → 结论。</span>
+        </button>
+        <button type="button" class="mode-card" data-type="horse" role="radio" aria-checked="false">
+          <span class="mode-badge">马评 9:16</span>
+          <strong>赛马评论</strong>
+          <span class="mode-desc">赛事概览 → 排位 → 步速 → 往绩 → 赔率 → 关键变数 → 策略 → 结论。</span>
+        </button>
+        <button type="button" class="mode-card" data-type="custom" role="radio" aria-checked="false">
+          <span class="mode-badge">自定义</span>
+          <strong>自定义内容类型</strong>
+          <span class="mode-desc">自己命名内容类型（例如「美股收评」「六合彩推介」），再配一个故事线模板。</span>
+        </button>
       </div>
+    </fieldset>
+
+    <fieldset class="wizard-block">
+      <legend>故事线模板（镜头怎样铺陈）</legend>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="w-structure">模板</label>
+          <select class="input" id="w-structure"></select>
+          <p class="hint">每条模板对应 8 个镜头骨架；选内容类型会自动切到默认模板。</p>
+        </div>
+        <div>
+          <label class="field-label" for="w-custom-type">自定义类型名称</label>
+          <input class="input" id="w-custom-type" placeholder="例如：美股收评 / 六合彩推介" disabled>
+          <p class="hint">选「自定义内容类型」后可用。</p>
+        </div>
+        <div>
+          <label class="field-label" for="w-focus">内容焦点</label>
+          <input class="input" id="w-focus" placeholder="例如：今日港股收评 / 周六第三场">
+          <p class="hint">会写进每个镜头提示词（示例）。</p>
+        </div>
+      </div>
+      <div id="w-preview"></div>
     </fieldset>
 
     <div class="wizard-block">
@@ -99,7 +136,9 @@
         <div>
           <label class="field-label" for="w-duration">单集目标时长</label>
           <select class="input" id="w-duration">
+            <option>45 秒</option>
             <option>60 秒</option>
+            <option>75 秒</option>
             <option selected>90 秒</option>
             <option>120 秒</option>
             <option>自动（由 AI 按内容把握）</option>
@@ -158,7 +197,7 @@
       </div>
       <div>
         <label class="field-label" for="r-jy-path">剪映草稿目录</label>
-        <input class="input" id="r-jy-path" value="/Users/teddy/Movies/JianyingPro/Drafts（示例）">
+        <input class="input" id="r-jy-path" value="/Users/example/Movies/JianyingPro/Drafts（示例）">
       </div>
     </div>
     <p class="hint">下载时才按这里的目录和剪映版本生成草稿，同一份草稿换台电脑下载也能用。在剪映的「设置 → 草稿位置」可以查看目录。</p>
