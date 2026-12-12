@@ -489,6 +489,16 @@
   function render() {
     var r = parseHash();
     var parts = r.parts; // ["app", "projects", slug, ...]
+    // The playback timer only makes sense inside the edit view: #player-time
+    // lives there.  Leaving the view must stop the interval, otherwise it
+    // keeps writing to a missing element and throws every 500ms.
+    var staysInEdit =
+      parts[0] === "app" &&
+      parts[1] === "projects" &&
+      parts[3] === "episodes" &&
+      parts[4] === "1" &&
+      r.query.view === "edit";
+    if (!staysInEdit) stopPlaybackTimer();
     viewAssets._open = viewAssets._open || null;
     closeDialogs(true);
 
@@ -943,6 +953,12 @@
 
   /* ---------- 播放模拟 ---------- */
   var playTimer = null;
+  function stopPlaybackTimer() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+  }
   function togglePlay() {
     var player = $("#player");
     var btn = $("#play-toggle");
@@ -962,8 +978,12 @@
         if (ph) ph.style.left = "calc(" + pct + "% - 1px)";
         var m = Math.floor(t / playDur * total);
         function pad(n) { return String(n).padStart(2, "0"); }
-        $("#player-time").textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60) + " / " + fmtTime(total);
-        if (pct >= 100) { clearInterval(playTimer); player.classList.remove("is-playing"); btn.textContent = "播放"; $(".play-btn").textContent = "▶"; }
+        // Self guard: if the edit view is gone the element is gone too, so
+        // stop the timer instead of throwing on every tick.
+        var timeEl = $("#player-time");
+        if (!timeEl) { stopPlaybackTimer(); return; }
+        timeEl.textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60) + " / " + fmtTime(total);
+        if (pct >= 100) { stopPlaybackTimer(); player.classList.remove("is-playing"); btn.textContent = "播放"; $(".play-btn").textContent = "▶"; }
       }, 500);
     } else if (ph) {
       ph.style.left = "0";
