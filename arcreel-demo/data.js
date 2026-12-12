@@ -50,6 +50,7 @@ window.SAMPLE = {
     {
       id: "drama", label: "剧情演绎", badge: "剧情演绎 16:9",
       desc: "角色对话与剧情推动画面。适合小说改编等故事型内容。",
+      briefSample: "陈默猝死后来到地府，发现连阴间也要走客服流程。他入职「投诉受理科」，发现来投诉的鬼全是自己生前的老客户……（示例创作灵感）",
       ratio: "16:9", duration: "90 秒", style: "国漫厚涂 · 暗色地府美学",
       defaultStructure: "general",
       assets: {
@@ -61,6 +62,7 @@ window.SAMPLE = {
     {
       id: "narration", label: "旁白/解说", badge: "旁白/解说 9:16",
       desc: "一条旁白贯穿整集，画面跟随旁白推进。适合解说、纪实与知识类内容。",
+      briefSample: "一条旁白带你看完今天的主题：开场先给结论，中段用三个现场细节撑住，结尾提醒下一步要看什么。（示例创作灵感）",
       ratio: "9:16", duration: "60 秒", style: "实拍感 · 高饱和街拍",
       defaultStructure: "general",
       assets: {
@@ -72,6 +74,7 @@ window.SAMPLE = {
     {
       id: "ad", label: "广告/带货", badge: "广告/带货 16:9",
       desc: "单条成片，按目标总时长规划分镜，每个分镜带口播文案。适合带货与创意短片。",
+      briefSample: "先用一个具体痛点开场，30 秒讲清产品怎么解决，最后给一个限时行动与风险提示。（示例创作灵感）",
       ratio: "16:9", duration: "45 秒", style: "产品特写 · 干净棚拍",
       defaultStructure: "review",
       assets: {
@@ -83,6 +86,7 @@ window.SAMPLE = {
     {
       id: "stock", label: "股票评论", badge: "股评 9:16",
       desc: "行情 → 板块 → 基本面 → 技术面 → 催化剂 → 风险 → 情景 → 结论。适合每日收评、个股深度。",
+      briefSample: "今日港股收评：恒指走势、板块轮动、资金流向、三个容易被忽略的风险，最后给纪律提醒。（示例创作灵感）",
       ratio: "9:16", duration: "60 秒", style: "财经新闻台风格 · 数据图表",
       defaultStructure: "opinion",
       assets: {
@@ -103,6 +107,7 @@ window.SAMPLE = {
     {
       id: "horse", label: "赛马评论", badge: "马评 9:16",
       desc: "赛事概览 → 排位 → 步速 → 往绩 → 赔率 → 关键变数 → 策略 → 结论。适合赛前贴士、赛后复盘。",
+      briefSample: "周六第三场赛前贴士：排位与步速、往绩与配磅、赔率变化与关键变数，最后给策略与风险声明。（示例创作灵感）",
       ratio: "9:16", duration: "75 秒", style: "赛马转播图表 · 实况数据",
       defaultStructure: "race",
       assets: {
@@ -123,6 +128,7 @@ window.SAMPLE = {
     {
       id: "custom", label: "自定义内容类型", badge: "自定义",
       desc: "自己命名内容类型（例如「美股收评」「六合彩推介」），再选一个故事线模板，系统即刻生成镜头骨架。",
+      briefSample: "自己写内容焦点与故事线；示例：美股收评 / 六合彩推介 / 新品开箱。（示例创作灵感）",
       ratio: "16:9", duration: "60 秒", style: "自定义 · 通用示例画风",
       defaultStructure: "general",
       assets: {

@@ -55,7 +55,7 @@
 <dialog id="dlg-wizard" class="dlg dlg-wide" aria-labelledby="wizard-title">
   <form method="dialog" id="wizard-form">
     <h2 class="dlg-title" id="wizard-title">新建项目 · 灵活内容线</h2>
-    <p class="dlg-sub">创建步骤：内容类型 → 故事线模板 → 灵感与焦点 → 画风与时长</p>
+    <p class="dlg-sub">创建步骤：内容类型 → 故事线模板（镜头可自己改）→ 灵感与焦点 → 画风与时长</p>
 
     <fieldset class="wizard-block">
       <legend>内容类型（做什么内容）</legend>
@@ -112,6 +112,11 @@
           <input class="input" id="w-focus" placeholder="例如：今日港股收评 / 周六第三场">
           <p class="hint">会写进每个镜头提示词（示例）。</p>
         </div>
+      </div>
+      <div class="wizard-block" id="w-beats-block">
+        <label class="field-label" for="w-beats">故事线镜头（可直接改，或换掉模板）</label>
+        <textarea class="input textarea" id="w-beats" rows="8" spellcheck="false"></textarea>
+        <p class="hint">每行一个镜头，格式「标题：描述」。<code>{subject}</code> 会自动换成上面的内容焦点；至少 3 个镜头、最多 12 个。改完即变自定义故事线，预览与新建项目都会照用。</p>
       </div>
       <div id="w-preview"></div>
     </fieldset>
@@ -229,7 +234,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

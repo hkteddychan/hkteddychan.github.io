@@ -3,9 +3,10 @@
    v4：故事线模板化（内容类型 × 故事线模板）、修 4 个会 break 的 bug、内部输入统一 escape。 */
 (function () {
   "use strict";
-  window.__protoVer = "v4-storyline-engine";
+  window.__protoVer = "v5-flexible-storyline";
 
   var S = window.SAMPLE;
+  var STORE_KEY = "arcreel.proto.v5";   // 只存本浏览器，不上网
   var state = {
     active: "diyu-complaint",   // 当前工作区 slug
     scaffold: null,              // 向导新建的项目（生成的工作区数据）
@@ -14,8 +15,25 @@
     used: S.projects[0].used,   // 实际用量（示例数值）
     nextStep: "video",          // video | edit
     render: { kind: "final", version: 1, status: "current", narr: "with", burn: true },
-    wizard: { type: "drama", structure: "general", ratio: "16:9", customLabel: "" },
+    wizard: { type: "drama", structure: "general", ratio: "16:9", customLabel: "", customBeats: null },
   };
+
+  // 新建项目存 localStorage，刷新后仍可打开（纯前端示例，不发任何请求）
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ scaffold: state.scaffold }));
+    } catch (e) { /* 隐私模式或存储已满：保持内存状态，原型照跑 */ }
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (data && data.scaffold && data.scaffold.project && data.scaffold.project.slug) {
+        state.scaffold = data.scaffold;
+      }
+    } catch (e) { /* 忽略损坏的存档 */ }
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -50,6 +68,39 @@
     return String(tpl == null ? "" : tpl).replace(/\{(\w+)\}/g, function (m, k) {
       return vars && vars[k] != null ? vars[k] : m;
     });
+  }
+  /* ---------- 自定义故事线：模板可以照用，也可以直接改写 ---------- */
+  function beatsToText(beats) {
+    return (beats || []).map(function (b) { return b.label + "：" + b.desc; }).join("\n");
+  }
+  function parseBeats(text) {
+    var out = [];
+    String(text == null ? "" : text).split(/\r?\n/).forEach(function (line) {
+      var s = line.trim();
+      if (!s) return;
+      var idx = s.search(/[：:]/);
+      var label = idx > 0 ? s.slice(0, idx).trim() : "";
+      var desc = idx > 0 ? s.slice(idx + 1).trim() : s;
+      if (!desc) return;
+      out.push({ label: label || ("镜头 " + (out.length + 1)), desc: desc });
+    });
+    return out.slice(0, 12);
+  }
+  function customBeatsValid() {
+    var cb = state.wizard.customBeats;
+    return !!(cb && cb.length >= 3);
+  }
+  function activeStructure() {
+    var base = structureById(state.wizard.structure);
+    if (customBeatsValid()) {
+      return { id: base.id + "-custom", label: "自定义故事线（改自「" + base.label + "」）", beats: state.wizard.customBeats };
+    }
+    return base;
+  }
+  function fillBeatsEditor(draft) {
+    var ta = $("#w-beats");
+    if (!ta) return;
+    ta.value = draft ? beatsToText(draft) : beatsToText(structureById(state.wizard.structure).beats);
   }
   function fmtTime(sec) {
     var m = Math.floor(sec / 60), s = sec % 60;
@@ -466,7 +517,7 @@
     crumb(["项目", "未找到"]);
     $("#content").innerHTML =
       '<div class="view"><div class="view-head"><div><h1 class="view-title">未找到项目</h1>' +
-      '<p class="view-sub">项目「' + esc(slug) + '」不存在，或该示例工作区未建。</p></div>' +
+      '<p class="view-sub">项目「' + esc(slug) + '」不存在，或该示例工作区未建。新建的项目只保存在本浏览器；清除浏览器数据后会失去。</p></div>' +
       '<button class="btn" data-action="goto-projects">← 返回项目列表</button></div></div>';
   }
 
@@ -503,8 +554,9 @@
     if (act === "open-episode") nav("/app/projects/" + project().slug + "/episodes/1");
 
     if (act === "open-wizard") {
-      state.wizard = { type: "drama", structure: "general", ratio: "16:9", customLabel: "" };
+      state.wizard = { type: "drama", structure: "general", ratio: "16:9", customLabel: "", customBeats: null };
       fillStructureSelect();
+      fillBeatsEditor(null);
       syncWizard();
       updateWizardPreview();
       $("#dlg-wizard").showModal();
@@ -520,6 +572,7 @@
       var scaffold = buildScaffold({
         type: state.wizard.type,
         structure: state.wizard.structure,
+        structureRef: activeStructure(),
         customLabel: customLabel,
         name: name,
         focus: focus,
@@ -529,13 +582,14 @@
         ratio: state.wizard.ratio
       });
       state.scaffold = scaffold;
+      saveState();
       state.active = scaffold.project.slug;
       state.used = 0;
       state.gen = {};
       state.genProgress = {};
       state.nextStep = "video";
       $("#dlg-wizard").close();
-      toast("已按「" + scaffold.project.typeLabel + " × " + scaffold.project.structureLabel + "」生成项目与 8 个镜头骨架（原型演示：纯前端示例，零 API、零费用）");
+      toast("已按「" + scaffold.project.typeLabel + " × " + scaffold.project.structureLabel + "」生成项目与 " + scaffold.storyboard.length + " 个镜头骨架（示例：纯前端、零 API、零费用；只保存在本浏览器）");
       nav("/app/projects/" + scaffold.project.slug);
       if (location.hash === "#/app/projects/" + scaffold.project.slug) render();
     }
@@ -581,7 +635,13 @@
       state.wizard.type = typeId;
       var t = typeById(typeId);
       state.wizard.structure = t.defaultStructure;
+      state.wizard.customBeats = null;
       state.wizard.ratio = t.ratio === "9:16" ? "9:16" : "16:9";
+      fillBeatsEditor(null);
+      var nameEl0 = $("#w-name");
+      if (nameEl0 && state.wizard.autoName !== false) nameEl0.value = "《" + t.label + "（示例）》";
+      var briefEl0 = $("#w-brief");
+      if (briefEl0 && state.wizard.autoBrief !== false && t.briefSample) briefEl0.value = t.briefSample;
       var styleEl = $("#w-style");
       if (styleEl) styleEl.value = t.style;
       var durEl = $("#w-duration");
@@ -630,10 +690,23 @@
   // 向导：内容焦点 / 自定义类型名称 / 故事线模板 → 实时更新镜头骨架预览
   document.addEventListener("input", function (ev) {
     if (ev.target.id === "w-focus" || ev.target.id === "w-custom-type" || ev.target.id === "w-name") updateWizardPreview();
+    if (ev.target.id === "w-name") state.wizard.autoName = false;
+    if (ev.target.id === "w-brief") state.wizard.autoBrief = false;
+    if (ev.target.id === "w-custom-type" && state.wizard.autoName !== false) {
+      var cn = $("#w-name");
+      var cl = ev.target.value.trim();
+      if (cn) cn.value = "《" + (cl || "自定义内容类型") + "（示例）》";
+    }
+    if (ev.target.id === "w-beats") {
+      state.wizard.customBeats = parseBeats(ev.target.value);
+      updateWizardPreview();
+    }
   });
   document.addEventListener("change", function (ev) {
     if (ev.target.id === "w-structure") {
       state.wizard.structure = ev.target.value;
+      state.wizard.customBeats = null;
+      fillBeatsEditor(null);
       updateWizardPreview();
     }
   });
@@ -680,8 +753,12 @@
     var box = $("#w-preview");
     if (!box) return;
     var t = typeById(state.wizard.type);
-    var st = structureById(state.wizard.structure);
+    var st = activeStructure();
     var subject = wizardSubject();
+    var warn = "";
+    if (state.wizard.customBeats && !customBeatsValid()) {
+      warn = '<p class="hint" style="color:#b45309">自定义故事线至少要 3 个镜头；现在先沿用原模板骨架，补到 3 行就会照你的版本生成。</p>';
+    }
     var rows = st.beats.map(function (b, i) {
       return '<li><span class="num">' + ("0" + (101 + i)) + "</span>" +
         '<span class="sb-label">' + esc(b.label) + "</span>" +
@@ -691,13 +768,14 @@
       '<div class="preview-head"><span class="chip">' + esc(t.label) + "</span>" +
       '<span class="chip">' + esc(st.label) + "</span>" +
       '<span class="chip">' + esc(t.ratio) + " · " + esc(t.duration) + "</span>" +
-      '<span class="muted">8 个镜头骨架 · 点「创建项目」即刻生成（示例数据，零 API）</span></div>' +
+      '<span class="muted">' + st.beats.length + " 个镜头骨架 · 点「创建项目」即刻生成（示例数据，零 API）</span></div>" +
+      warn +
       '<ol class="preview-list">' + rows + "</ol>";
   }
 
   function buildScaffold(opts) {
     var type = typeById(opts.type);
-    var st = structureById(opts.structure);
+    var st = opts.structureRef || structureById(opts.structure);
     var customLabel = (opts.customLabel || "").trim();
     var typeLabel = type.id === "custom" ? (customLabel || "自定义内容类型") : type.label;
     var subject = (opts.focus || "").trim() || (type.id === "custom" ? customLabel : "") || (opts.name || "").trim() || typeLabel;
@@ -735,9 +813,12 @@
       };
     });
     var total = shots.reduce(function (a, s) { return a + s.dur; }, 0);
+    function beatLabel(i, fallback) {
+      return st.beats[i] ? st.beats[i].label : fallback;
+    }
     var episodes = [
-      { n: 1, title: "第 1 集 · " + st.beats[0].label + "＋" + st.beats[3].label, status: "制作中", progress: 0.8 },
-      { n: 2, title: "第 2 集 · " + st.beats[4].label + "＋" + st.beats[7].label, status: "草稿", progress: 0.1 }
+      { n: 1, title: "第 1 集 · " + beatLabel(0, "开场") + "＋" + beatLabel(3, "推进"), status: "制作中", progress: 0.8 },
+      { n: 2, title: "第 2 集 · " + beatLabel(4, "转折") + "＋" + beatLabel(7, "收尾"), status: "草稿", progress: 0.1 }
     ];
     var units = shots.slice(6).map(function (s) {
       return { unit: s.id, method: "图生视频（分镜图作起始画面）", duration: "5 秒", res: "768P", cost: 0.4 };
@@ -891,7 +972,8 @@
   }
 
   /* ---------- 启动 ---------- */
+  loadState();
   if (!location.hash) location.hash = "/app/projects";
-  document.addEventListener("DOMContentLoaded", render);
   if (document.readyState !== "loading") render();
+  else document.addEventListener("DOMContentLoaded", render);
 })();
