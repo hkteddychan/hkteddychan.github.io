@@ -1,11 +1,848 @@
-<!doctype html><html lang="zh-HK"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Teddy — Games</title>
-<style>body{font-family:system-ui,sans-serif;background:#0b0f16;color:#e8eefc;padding:40px;max-width:640px;margin:auto}
-a{color:#6ea8fe}li{margin:10px 0}</style></head>
-<body><h1>Teddy Games</h1><p>全部搬去 <a href="https://hkteddychan.github.io/teddy-games/">/teddy-games/</a></p>
-<h2>Demo</h2><ul><li><a href="/arcreel-demo/">ArcReel Demo（AI 影片生產工作台 · 可點擊原型＋演示證據）</a></li></ul>
-<ul><li><a href="https://hkteddychan.github.io/teddy-games/canossia-school-adventure/">Canossia School Adventure</a></li>
-<li><a href="https://hkteddychan.github.io/teddy-games/fps-arena/">FPS Arena</a></li>
-<li><a href="https://hkteddychan.github.io/teddy-games/chinese-char-game/">Chinese Char Game</a></li>
-<li><a href="https://hkteddychan.github.io/teddy-games/primary-math-practice/">Primary Math Practice</a></li>
-<li><a href="https://hkteddychan.github.io/teddy-games/kids-portfolio/">Kids Portfolio</a></li></ul></body></html>
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teddy Games｜遊戲平台入口</title>
+<meta name="description" content="Teddy Games 全部作品已整合至全新遊戲平台：校園冒險、競技對戰、語文數學練習、復古介面與創意作品集，即開即玩。">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teddy Games">
+<meta property="og:title" content="Teddy Games｜遊戲平台入口">
+<meta property="og:description" content="Teddy Games 全部作品已整合至全新遊戲平台：校園冒險、競技對戰、語文數學練習、復古介面與創意作品集，即開即玩。">
+<meta property="og:url" content="https://hkteddychan.github.io/">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338e1ff'/%3E%3Cstop offset='.55' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%23ff6ec7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M26 20l18 12-18 12Z' fill='white'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://hkteddychan.github.io/">
+<script>
+document.documentElement.classList.add("js");
+try{
+  var savedTheme = localStorage.getItem("teddy-games-theme");
+  if(savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+}catch(e){}
+</script>
+<style>
+:root{
+ --bg:#070b16;--bg2:#0b1222;--panel:rgba(17,25,45,.72);--panel-solid:#101a30;
+ --ink:#f2f6ff;--muted:#a7b6d3;--faint:#7286a8;--line:rgba(148,178,255,.18);
+ --cyan:#38e1ff;--violet:#8b7bff;--pink:#ff6ec7;--amber:#ffc857;--green:#3dffb0;
+ --grad:linear-gradient(92deg,var(--cyan),var(--violet) 52%,var(--pink));
+ --shadow:0 24px 60px rgba(0,0,0,.45);--radius:22px;--nav-h:68px;
+ --glass:rgba(9,14,28,.72);--input:rgba(255,255,255,.06);--chip:rgba(255,255,255,.07);
+ color-scheme:dark;
+}
+html[data-theme="light"]{
+ --bg:#eef2fb;--bg2:#e2e9f8;--panel:rgba(255,255,255,.78);--panel-solid:#ffffff;
+ --ink:#101a30;--muted:#44557a;--faint:#71809f;--line:rgba(35,60,120,.16);
+ --shadow:0 24px 50px rgba(45,70,140,.18);--glass:rgba(244,247,255,.8);
+ --input:rgba(20,40,90,.06);--chip:rgba(20,40,90,.07);color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px)}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+ font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+ line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--panel-solid);color:var(--ink);
+ padding:10px 18px;border-radius:12px;border:1px solid var(--line);transition:top .2s}
+.skip:focus{top:14px}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+/* ---------- navigation ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;
+ background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+ border-bottom:1px solid var(--line)}
+.nav-in{height:100%;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.04em;font-size:18px}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.32em;color:var(--faint)}
+.cube-scene{width:34px;height:34px;perspective:220px;flex:none}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spinCube 14s linear infinite}
+.brand:hover .cube{animation-duration:2.4s}
+.cube i{position:absolute;inset:4px;border-radius:7px;border:1.5px solid rgba(255,255,255,.65);
+ background:linear-gradient(135deg,rgba(56,225,255,.75),rgba(139,123,255,.75) 55%,rgba(255,110,199,.75))}
+.cube i:nth-child(1){transform:translateZ(13px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(13px)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(13px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(13px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(13px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(13px)}
+@keyframes spinCube{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:600;padding:8px 13px;border-radius:999px;transition:.2s}
+.nav-links a:hover{color:var(--ink);background:var(--chip)}
+.nav-acts{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-links + .nav-acts{margin-left:0}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--input);
+ color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.icon-btn svg{width:19px;height:19px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:0;cursor:pointer;
+ font:inherit;font-weight:750;font-size:15px;padding:13px 26px;border-radius:999px;transition:transform .18s,box-shadow .18s,background .2s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 32px rgba(110,90,255,.42)}
+.btn-primary:hover{box-shadow:0 16px 42px rgba(110,90,255,.58)}
+.btn-ghost{background:var(--input);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.btn-sm{padding:10px 20px;font-size:14px}
+.btn svg{width:17px;height:17px;flex:none}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(94svh,880px);display:flex;align-items:center;
+ padding:calc(var(--nav-h) + 56px) 0 84px;overflow:hidden;isolation:isolate;
+ background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,123,255,.34),transparent 62%),
+  radial-gradient(760px 480px at 4% 8%,rgba(56,225,255,.26),transparent 60%),
+  radial-gradient(700px 520px at 55% 115%,rgba(255,110,199,.2),transparent 62%),
+  linear-gradient(180deg,var(--bg2),var(--bg))}
+html[data-theme="light"] .hero{background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,123,255,.3),transparent 62%),
+  radial-gradient(760px 480px at 4% 8%,rgba(56,225,255,.32),transparent 60%),
+  radial-gradient(700px 520px at 55% 115%,rgba(255,110,199,.24),transparent 62%),
+  linear-gradient(180deg,#dfe9ff,var(--bg))}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.2s ease}
+#hero3d.ready{opacity:1}
+.hero-grid-fade{position:absolute;inset:auto 0 0 0;height:190px;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,transparent,var(--bg))}
+.hero-copy{max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:750;letter-spacing:.26em;
+ color:var(--cyan);border:1px solid var(--line);background:var(--panel);padding:7px 15px;border-radius:999px;backdrop-filter:blur(8px)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(42px,7.2vw,80px);line-height:1.12;margin:24px 0 18px;font-weight:900;letter-spacing:.01em}
+h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(16px,2.2vw,19.5px);color:var(--muted);max-width:600px;margin:0 0 34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:52px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 22px;min-width:132px;backdrop-filter:blur(12px)}
+.stat b{display:block;font-size:27px;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.scroll-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:var(--faint);
+ font-size:11px;letter-spacing:.3em;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:7px}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);animation:drip 1.9s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+/* ---------- sections ---------- */
+section.block{padding:84px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.sec-kicker{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--cyan);margin:0 0 8px}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.22;margin:0;font-weight:900}
+.sec-sub{color:var(--muted);max-width:560px;margin:10px 0 0}
+/* ---------- advertisement slots (reserved) ---------- */
+.ad-slot{margin:44px auto 0;border:1.5px dashed var(--line);border-radius:18px;background:var(--input);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--faint);
+ text-align:center;padding:14px;overflow:hidden}
+.ad-slot .ad-label{font-size:11px;font-weight:700;letter-spacing:.34em}
+.ad-slot .ad-size{font-size:12px}
+.ad-leaderboard{min-height:118px}
+.ad-infeed{min-height:150px}
+.ad-footer{min-height:118px;margin-bottom:56px}
+@media(min-width:760px){.ad-leaderboard,.ad-footer{min-height:128px}}
+/* ---------- spotlight ---------- */
+.spotlight{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);
+ background:var(--panel);box-shadow:var(--shadow);display:grid;grid-template-columns:1.15fr 1fr;min-height:380px}
+.spot-art{position:relative;min-height:300px;overflow:hidden;transition:background .7s}
+.spot-art svg{position:absolute;inset:0;width:100%;height:100%}
+.spot-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.spot-rings i{position:absolute;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;animation:ringPulse 5s ease-out infinite}
+.spot-rings i:nth-child(1){width:150px;height:150px}.spot-rings i:nth-child(2){width:240px;height:240px;animation-delay:1.4s}
+.spot-rings i:nth-child(3){width:340px;height:340px;animation-delay:2.8s}
+@keyframes ringPulse{0%{transform:scale(.82);opacity:.85}100%{transform:scale(1.18);opacity:0}}
+.spot-body{padding:clamp(28px,4.5vw,52px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.spot-body h3{font-size:clamp(26px,3.6vw,38px);margin:6px 0 8px;line-height:1.25}
+.spot-body p{color:var(--muted);margin:0 0 24px}
+.spot-nav{display:flex;align-items:center;gap:14px;margin-top:28px}
+.spot-dots{display:flex;gap:8px}
+.spot-dots button{width:26px;height:6px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0;transition:.3s}
+.spot-dots button[aria-current="true"]{background:var(--grad);width:42px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;letter-spacing:.08em;
+ padding:5px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--muted)}
+.chip.hot{color:#fff;background:linear-gradient(92deg,#ff7a59,var(--pink));border:0}
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint);pointer-events:none}
+.search input{width:100%;font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--line);
+ border-radius:999px;padding:13px 20px 13px 46px;outline:none;transition:.2s}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(56,225,255,.16)}
+.filters{display:flex;flex-wrap:wrap;gap:9px}
+.filter-btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted);
+ background:var(--input);border:1px solid var(--line);padding:10px 19px;border-radius:999px;transition:.22s}
+.filter-btn:hover{color:var(--ink);border-color:var(--cyan);transform:translateY(-1px)}
+.filter-btn[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(110,90,255,.4)}
+.result-line{color:var(--faint);font-size:13.5px;margin:4px 2px 22px;min-height:22px}
+/* ---------- game cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--panel);
+ border:1px solid var(--line);box-shadow:0 14px 38px rgba(0,0,0,.28);
+ transform-style:preserve-3d;will-change:transform;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(56,225,255,.55);box-shadow:0 26px 56px rgba(0,0,0,.42)}
+.card[hidden]{display:none}
+.card-art{position:relative;height:196px;overflow:hidden}
+.card-art svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-art svg{transform:scale(1.07)}
+.card-glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3;
+ background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 46%)}
+.card:hover .card-glare{opacity:1}
+.card-cat{position:absolute;left:16px;top:16px;z-index:4;color:#fff;background:rgba(5,10,22,.55);
+ border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px)}
+.fav-btn{position:absolute;right:14px;top:14px;z-index:5;width:40px;height:40px;border-radius:50%;cursor:pointer;
+ border:1px solid rgba(255,255,255,.3);background:rgba(5,10,22,.5);color:#fff;display:grid;place-items:center;transition:.2s;backdrop-filter:blur(8px)}
+.fav-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.fav-btn:hover{transform:scale(1.12)}
+.fav-btn[aria-pressed="true"]{background:linear-gradient(135deg,#ff7a59,var(--pink));border-color:transparent}
+.fav-btn[aria-pressed="true"] svg{fill:#fff}
+.card-body{padding:22px 24px 24px}
+.card-body h3{margin:0 0 7px;font-size:20.5px;line-height:1.35}
+.card-body p{margin:0 0 17px;color:var(--muted);font-size:14.5px;min-height:47px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.tag{font-size:11.5px;font-weight:650;color:var(--faint);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.play-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.play-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;
+ color:#fff;background:var(--card-grad,var(--grad));padding:11px 24px;border-radius:999px;
+ box-shadow:0 10px 26px rgba(0,0,0,.32);transition:.2s}
+.play-link:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.play-link svg{width:15px;height:15px}
+.card-num{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--faint)}
+.empty{grid-column:1/-1;text-align:center;padding:64px 24px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty h3{color:var(--ink);margin:0 0 8px;font-size:21px}
+.empty p{margin:0 0 22px}
+/* ---------- categories / about ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:20px}
+.cat-tile{text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:var(--panel);
+ border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:.25s;position:relative;overflow:hidden}
+.cat-tile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tile-grad,var(--grad))}
+.cat-tile:hover{transform:translateY(-5px);border-color:rgba(56,225,255,.5);box-shadow:var(--shadow)}
+.cat-tile .cat-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:17px;
+ background:var(--tile-grad,var(--grad));color:#fff}
+.cat-tile .cat-ico svg{width:26px;height:26px}
+.cat-tile h3{margin:0 0 7px;font-size:18.5px}
+.cat-tile p{margin:0;color:var(--muted);font-size:14px}
+.cat-tile .cat-go{display:inline-block;margin-top:16px;font-weight:750;font-size:13.5px;color:var(--cyan)}
+.about-panel{margin-top:24px;border:1px solid var(--line);border-radius:30px;padding:clamp(30px,5vw,56px);
+ background:
+  radial-gradient(620px 320px at 92% 0%,rgba(139,123,255,.3),transparent 62%),
+  radial-gradient(520px 300px at 0% 110%,rgba(56,225,255,.22),transparent 62%),var(--panel);
+ display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
+.about-panel h3{font-size:clamp(24px,3.4vw,34px);margin:0 0 13px;line-height:1.3}
+.about-panel p{color:var(--muted);margin:0 0 14px}
+.about-acts{display:flex;flex-direction:column;gap:12px}
+.about-acts .btn{justify-content:center}
+.local-note{font-size:12.5px;color:var(--faint);text-align:center;margin:0}
+/* ---------- footer ---------- */
+footer{margin-top:96px;border-top:1px solid var(--line);background:var(--bg2)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding:58px 0 40px}
+.foot-grid h4{margin:0 0 15px;font-size:13px;letter-spacing:.24em;color:var(--faint)}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot-grid ul a{color:var(--muted);text-decoration:none;font-size:14.5px;transition:.2s}
+.foot-grid ul a:hover{color:var(--cyan)}
+.foot-about{color:var(--muted);font-size:14.5px;max-width:360px;margin:14px 0 0}
+.foot-bar{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;flex-wrap:wrap;gap:12px;
+ justify-content:space-between;color:var(--faint);font-size:13px}
+.privacy-note{border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin:0 0 8px;color:var(--muted);font-size:14px;background:var(--input)}
+.privacy-note h4{margin:0 0 7px;color:var(--ink);font-size:15px}
+.privacy-note p{margin:0}
+/* ---------- floating bits ---------- */
+.to-top{position:fixed;right:22px;bottom:22px;z-index:90;width:50px;height:50px;border-radius:50%;cursor:pointer;
+ border:1px solid var(--line);background:var(--panel-solid);color:var(--ink);display:grid;place-items:center;
+ box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,80px);z-index:120;
+ background:var(--panel-solid);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+ padding:12px 24px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .spotlight{grid-template-columns:1fr}.spot-art{min-height:240px}
+ .about-panel{grid-template-columns:1fr}
+ .foot-grid{grid-template-columns:1fr 1fr}
+ .nav-links{display:none}
+}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 32px)}
+ .grid{grid-template-columns:1fr}
+ .hero{min-height:auto;padding-top:calc(var(--nav-h) + 38px)}
+ .stat{flex:1 1 40%;min-width:0;padding:14px 16px}
+ .brand small{display:none}
+ .nav-cta{display:none}
+ .foot-grid{grid-template-columns:1fr;gap:30px}
+ section.block{padding-top:62px}
+ .scroll-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+ .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="https://hkteddychan.github.io/teddy-games/" aria-label="Teddy Games 首頁">
+<span class="cube-scene" aria-hidden="true"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+<span>TEDDY GAMES<small>GAME PLATFORM</small></span></a>
+<nav class="nav-links" aria-label="主要導覽"><a href="#games">精選作品</a><a href="https://hkteddychan.github.io/teddy-games/#featured">本期精選</a><a href="https://hkteddychan.github.io/teddy-games/#categories">分類</a><a href="https://hkteddychan.github.io/teddy-games/#about">關於平台</a></nav>
+<div class="nav-acts">
+<button class="icon-btn" type="button" data-theme-toggle aria-label="切換至淺色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<a class="btn btn-primary btn-sm nav-cta" href="https://hkteddychan.github.io/teddy-games/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>前往平台</a>
+</div></div></header>
+<main id="main"><div class="hero" id="top">
+<canvas id="hero3d" aria-hidden="true"></canvas>
+<div class="hero-grid-fade" aria-hidden="true"></div>
+<div class="wrap"><div class="hero-copy">
+<p class="eyebrow">TEDDY GAMES · 全新平台</p>
+<h1>歡迎來到<br><span class="grad-text">Teddy Games 世界</span></h1>
+<p class="lede">全部作品已整合至全新遊戲平台，帶來更完整的瀏覽、搜尋與收藏體驗。你可以直接前往平台，或在下方揀選心水作品開始遊玩。</p>
+<div class="hero-cta">
+<a class="btn btn-primary" data-magnetic href="https://hkteddychan.github.io/teddy-games/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>前往遊戲平台</a>
+<a class="btn btn-ghost" href="#games">瀏覽精選作品</a>
+</div>
+<div class="stats" aria-label="平台概覽">
+<div class="stat"><b>6</b><span>款精選作品</span></div>
+<div class="stat"><b>5</b><span>大主題分類</span></div>
+<div class="stat"><b>即開即玩</b><span>無需安裝，瀏覽器直接暢玩</span></div>
+</div>
+</div></div>
+<a class="scroll-hint" href="https://hkteddychan.github.io/teddy-games/">向下探索</a>
+</div>
+<div class="wrap"><!-- Google AdSense 預留位置（leaderboard）：日後將廣告單位程式碼貼在此註解下方，
+     取代整個 .ad-slot 佔位區塊即可。請勿在此填寫未經核准的發佈商編號。 -->
+<div class="ad-slot ad-leaderboard" data-ad-reserved="leaderboard" role="complementary" aria-label="廣告預留位置：響應式橫幅">
+<span class="ad-label">廣告位置</span><span class="ad-size">響應式橫幅 · 建議 728 × 90 / 流動版 320 × 100</span></div>
+</div>
+
+<section class="block wrap" id="games" aria-labelledby="games-title">
+<div class="sec-head reveal"><div>
+<p class="sec-kicker">FEATURED TITLES</p><h2 id="games-title">精選作品</h2>
+<p class="sec-sub">六款作品，各有主題與玩法。按下心形收藏，收藏清單會與遊戲平台同步。</p></div>
+<a class="btn btn-ghost" href="https://hkteddychan.github.io/teddy-games/">前往完整遊戲庫 →</a></div>
+<div class="grid">
+<article class="card reveal" data-cat="冒險" data-key="canossia"
+ data-title="canossia school adventure" data-search="canossia school adventure 冒險 校園冒險 探索 劇情 校園"
+ style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
+ <div class="card-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="校園與山丘插圖">
+<defs><linearGradient id="g-can" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5b7"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect width="400" height="220" fill="url(#g-can)"/>
+<circle cx="332" cy="46" r="26" fill="#ffe9a8"/><circle cx="332" cy="46" r="40" fill="#ffe9a8" opacity=".22"/>
+<path d="M0 168 Q90 118 190 152 T400 140 V220 H0Z" fill="#0b3b5e" opacity=".55"/>
+<path d="M0 192 Q120 150 240 180 T400 172 V220 H0Z" fill="#082a45" opacity=".8"/>
+<g><rect x="150" y="82" width="104" height="78" rx="6" fill="#f4f7ff"/>
+<path d="M140 86 L202 46 L264 86Z" fill="#ffb020"/>
+<rect x="190" y="118" width="24" height="42" rx="11" fill="#2563eb"/>
+<rect x="162" y="98" width="18" height="18" rx="3" fill="#38e1ff"/><rect x="224" y="98" width="18" height="18" rx="3" fill="#38e1ff"/>
+<rect x="198" y="26" width="4" height="26" fill="#fff"/><path d="M202 26 L228 32 L202 40Z" fill="#ff6ec7"/></g>
+<path d="M202 220 L196 162 H210 L222 220Z" fill="#ffd98a" opacity=".9"/>
+<circle cx="70" cy="70" r="5" fill="#fff" opacity=".8"/><circle cx="104" cy="42" r="3.5" fill="#fff" opacity=".6"/>
+<circle cx="300" cy="104" r="4" fill="#fff" opacity=".7"/></svg><span class="chip card-cat">校園冒險</span><button class="fav-btn" type="button" data-fav="canossia" aria-pressed="false" aria-label="收藏 Canossia School Adventure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></div>
+ <div class="card-glare" aria-hidden="true"></div>
+ <div class="card-body"><h3>Canossia School Adventure</h3><p>走進熟悉的校園場景，探索每個角落，展開一場充滿驚喜的冒險旅程。</p>
+ <div class="tags"><span class="tag">探索</span><span class="tag">劇情</span><span class="tag">校園</span></div>
+ <div class="play-row"><a class="play-link" href="https://hkteddychan.github.io/teddy-games/canossia-school-adventure/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a>
+ <span class="card-num">NO. 01</span></div></div></article>
+<article class="card reveal" data-cat="競技" data-key="fps"
+ data-title="fps arena" data-search="fps arena 競技 競技對戰 第一身 競技 反應"
+ style="--card-grad:linear-gradient(92deg,#6d28d9,#db2777)">
+ <div class="card-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="競技場準星插圖">
+<defs><linearGradient id="g-fps" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1035"/><stop offset=".55" stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs>
+<rect width="400" height="220" fill="url(#g-fps)"/>
+<g stroke="#ffffff" stroke-opacity=".14"><path d="M0 180 L400 120 M0 205 L400 160 M60 220 L150 90 M170 220 L215 90 M290 220 L275 90 M400 220 L340 90"/></g>
+<g fill="none" stroke="#38e1ff" stroke-width="3"><circle cx="200" cy="104" r="58"/><circle cx="200" cy="104" r="34" stroke="#ff6ec7"/></g>
+<circle cx="200" cy="104" r="7" fill="#fff"/>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M200 22 V52 M200 156 V186 M118 104 H148 M252 104 H282"/></g>
+<path d="M52 158 L86 96 L120 158Z" fill="#0f0a24" opacity=".65"/><path d="M286 162 L322 88 L358 162Z" fill="#0f0a24" opacity=".65"/>
+<circle cx="74" cy="52" r="4" fill="#ffc857"/><circle cx="330" cy="42" r="5" fill="#38e1ff"/><circle cx="356" cy="78" r="3" fill="#fff"/></svg><span class="chip card-cat">競技對戰</span><button class="fav-btn" type="button" data-fav="fps" aria-pressed="false" aria-label="收藏 FPS Arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></div>
+ <div class="card-glare" aria-hidden="true"></div>
+ <div class="card-body"><h3>FPS Arena</h3><p>第一身視角競技場，考驗反應與走位，在高速對戰中爭取勝利。</p>
+ <div class="tags"><span class="tag">第一身</span><span class="tag">競技</span><span class="tag">反應</span></div>
+ <div class="play-row"><a class="play-link" href="https://hkteddychan.github.io/teddy-games/fps-arena/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a>
+ <span class="card-num">NO. 02</span></div></div></article>
+<article class="card reveal" data-cat="復古" data-key="xdos"
+ data-title="xdos" data-search="xdos 復古 復古體驗 復古 指令 介面"
+ style="--card-grad:linear-gradient(92deg,#0e5c3d,#10b981)">
+ <div class="card-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="復古終端機插圖">
+<defs><linearGradient id="g-xdos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04150d"/><stop offset="1" stop-color="#0b3d2a"/></linearGradient></defs>
+<rect width="400" height="220" fill="url(#g-xdos)"/>
+<g opacity=".16" fill="#3dffb0"><rect y="18" width="400" height="2"/><rect y="52" width="400" height="2"/><rect y="86" width="400" height="2"/><rect y="120" width="400" height="2"/><rect y="154" width="400" height="2"/><rect y="188" width="400" height="2"/></g>
+<rect x="72" y="34" width="256" height="152" rx="12" fill="#02100a" stroke="#3dffb0" stroke-width="2.5"/>
+<rect x="72" y="34" width="256" height="30" rx="12" fill="#0e5c3d"/>
+<circle cx="94" cy="49" r="6" fill="#ff6b6b"/><circle cx="116" cy="49" r="6" fill="#ffc857"/><circle cx="138" cy="49" r="6" fill="#3dffb0"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="19" fill="#3dffb0">
+<text x="96" y="102">C:\&gt; RUN XDOS</text><text x="96" y="132" opacity=".75">LOADING...</text></g>
+<rect x="96" y="146" width="150" height="12" rx="6" fill="#123f2c"/><rect x="96" y="146" width="104" height="12" rx="6" fill="#3dffb0"/>
+<rect x="252" y="144" width="13" height="20" fill="#3dffb0"/></svg><span class="chip card-cat">復古體驗</span><button class="fav-btn" type="button" data-fav="xdos" aria-pressed="false" aria-label="收藏 XDOS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></div>
+ <div class="card-glare" aria-hidden="true"></div>
+ <div class="card-body"><h3>XDOS</h3><p>重溫經典系統介面，輸入指令、探索選單，感受早期電腦的獨特魅力。</p>
+ <div class="tags"><span class="tag">復古</span><span class="tag">指令</span><span class="tag">介面</span></div>
+ <div class="play-row"><a class="play-link" href="https://hkteddychan.github.io/teddy-games/xdos/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a>
+ <span class="card-num">NO. 03</span></div></div></article>
+<article class="card reveal" data-cat="學習" data-key="chinese"
+ data-title="chinese char game" data-search="chinese char game 學習 語文學習 中文字 筆順 親子"
+ style="--card-grad:linear-gradient(92deg,#c2410c,#f59e0b)">
+ <div class="card-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="中文字學習插圖">
+<defs><linearGradient id="g-chi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f1d2d"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+<rect width="400" height="220" fill="url(#g-chi)"/>
+<circle cx="200" cy="110" r="86" fill="#fff7e6" opacity=".14"/><circle cx="200" cy="110" r="64" fill="#fff7e6" opacity=".16"/>
+<rect x="146" y="44" width="108" height="108" rx="16" fill="#fff7e6"/>
+<text x="200" y="128" text-anchor="middle" font-size="76" font-weight="900" fill="#b91c1c" font-family="'PingFang HK','Microsoft JhengHei',sans-serif">字</text>
+<g font-size="30" font-weight="800" fill="#fff7e6" font-family="'PingFang HK','Microsoft JhengHei',sans-serif">
+<text x="52" y="82" opacity=".9">山</text><text x="316" y="74" opacity=".85">水</text>
+<text x="66" y="176" opacity=".75">日</text><text x="318" y="178" opacity=".9">月</text></g>
+<path d="M30 196 Q200 168 370 196" stroke="#ffe9a8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg><span class="chip card-cat">語文學習</span><button class="fav-btn" type="button" data-fav="chinese" aria-pressed="false" aria-label="收藏 Chinese Char Game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></div>
+ <div class="card-glare" aria-hidden="true"></div>
+ <div class="card-body"><h3>Chinese Char Game</h3><p>透過遊戲認識中文字形與筆順，讓小朋友在挑戰中輕鬆建立語文基礎。</p>
+ <div class="tags"><span class="tag">中文字</span><span class="tag">筆順</span><span class="tag">親子</span></div>
+ <div class="play-row"><a class="play-link" href="https://hkteddychan.github.io/teddy-games/chinese-char-game/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a>
+ <span class="card-num">NO. 04</span></div></div></article>
+<article class="card reveal" data-cat="學習" data-key="math"
+ data-title="primary math practice" data-search="primary math practice 學習 數學練習 數學 運算 小學"
+ style="--card-grad:linear-gradient(92deg,#0d9488,#2563eb)">
+ <div class="card-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="數學符號插圖">
+<defs><linearGradient id="g-math" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#065f46"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<rect width="400" height="220" fill="url(#g-math)"/>
+<g fill="#ffffff" opacity=".13"><circle cx="66" cy="56" r="34"/><circle cx="340" cy="168" r="44"/><circle cx="316" cy="44" r="22"/></g>
+<g font-weight="900" font-family="ui-rounded,system-ui,sans-serif" text-anchor="middle">
+<circle cx="112" cy="104" r="42" fill="#ffc857"/><text x="112" y="122" font-size="46" fill="#7c4a03">7</text>
+<circle cx="200" cy="82" r="34" fill="#fff"/><text x="200" y="97" font-size="38" fill="#0d9488">+</text>
+<circle cx="284" cy="112" r="46" fill="#38e1ff"/><text x="284" y="130" font-size="48" fill="#075985">5</text>
+<circle cx="176" cy="166" r="27" fill="#ff6ec7"/><text x="176" y="178" font-size="30" fill="#fff">=</text>
+<circle cx="248" cy="172" r="30" fill="#fff"/><text x="248" y="185" font-size="32" fill="#065f46">12</text></g>
+<path d="M36 196 Q200 172 364 196" stroke="#a7f3d0" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/></svg><span class="chip card-cat">數學練習</span><button class="fav-btn" type="button" data-fav="math" aria-pressed="false" aria-label="收藏 Primary Math Practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></div>
+ <div class="card-glare" aria-hidden="true"></div>
+ <div class="card-body"><h3>Primary Math Practice</h3><p>為小學生設計的數學練習，由淺入深鞏固運算能力，建立解題信心。</p>
+ <div class="tags"><span class="tag">數學</span><span class="tag">運算</span><span class="tag">小學</span></div>
+ <div class="play-row"><a class="play-link" href="https://hkteddychan.github.io/teddy-games/primary-math-practice/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a>
+ <span class="card-num">NO. 05</span></div></div></article>
+<article class="card reveal" data-cat="創意" data-key="kids"
+ data-title="kids portfolio" data-search="kids portfolio 創意 創意作品 作品集 繪畫 創意"
+ style="--card-grad:linear-gradient(92deg,#7c3aed,#ec4899)">
+ <div class="card-art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="彩虹與星星插圖">
+<defs><linearGradient id="g-kids" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+<rect width="400" height="220" fill="url(#g-kids)"/>
+<g fill="none" stroke-linecap="round"><path d="M84 196 A116 116 0 0 1 316 196" stroke="#ff6b6b" stroke-width="15"/>
+<path d="M108 196 A92 92 0 0 1 292 196" stroke="#ffc857" stroke-width="15"/>
+<path d="M132 196 A68 68 0 0 1 268 196" stroke="#3dffb0" stroke-width="15"/>
+<path d="M156 196 A44 44 0 0 1 244 196" stroke="#38e1ff" stroke-width="15"/></g>
+<g fill="#fff"><ellipse cx="82" cy="196" rx="42" ry="19"/><ellipse cx="318" cy="196" rx="46" ry="20"/></g>
+<path d="M200 34 l7.5 16.5 18 2-13.2 12.3 3.6 17.7L200 73.6l-15.9 8.9 3.6-17.7L174.5 52.5l18-2Z" fill="#ffe066"/>
+<circle cx="66" cy="62" r="5" fill="#fff"/><circle cx="336" cy="54" r="6" fill="#ffe066"/><circle cx="308" cy="104" r="4" fill="#fff"/>
+<path d="M96 116 l3 7 7 1-5 5 1.2 7L96 132.6 89.8 136 91 129l-5-5 7-1Z" fill="#fff" opacity=".9"/></svg><span class="chip card-cat">創意作品</span><button class="fav-btn" type="button" data-fav="kids" aria-pressed="false" aria-label="收藏 Kids Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button></div>
+ <div class="card-glare" aria-hidden="true"></div>
+ <div class="card-body"><h3>Kids Portfolio</h3><p>小朋友的作品集，匯集繪畫與創作，記錄每一次想像力綻放的時刻。</p>
+ <div class="tags"><span class="tag">作品集</span><span class="tag">繪畫</span><span class="tag">創意</span></div>
+ <div class="play-row"><a class="play-link" href="https://hkteddychan.github.io/teddy-games/kids-portfolio/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a>
+ <span class="card-num">NO. 06</span></div></div></article>
+</div>
+</section>
+
+<section class="block wrap" aria-labelledby="demo-title">
+<div class="about-panel reveal">
+<div>
+<p class="sec-kicker">DEMO</p>
+<h3 id="demo-title">ArcReel Demo</h3>
+<p>影片生產工作台，提供可點擊原型與演示證據。</p>
+</div>
+<div class="about-acts">
+<a class="btn btn-primary" data-magnetic href="/arcreel-demo/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>開啟 Demo</a>
+</div>
+</div>
+</section>
+
+<section class="block wrap" aria-labelledby="platform-title">
+<div class="about-panel reveal">
+<div>
+<p class="sec-kicker">THE PLATFORM</p>
+<h3 id="platform-title">在平台獲得完整體驗</h3>
+<p>遊戲平台提供本期精選輪播、關鍵字搜尋、分類篩選與收藏功能，協助你更快找到下一款作品。</p>
+<p>所有作品均可直接在瀏覽器開啟，支援桌面與流動裝置。</p>
+</div>
+<div class="about-acts">
+<a class="btn btn-primary" data-magnetic href="https://hkteddychan.github.io/teddy-games/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>前往遊戲平台</a>
+<button class="btn btn-ghost" type="button" data-copy-link>複製連結，分享平台</button>
+<p class="local-note">收藏與顯示偏好只儲存在你的瀏覽器本機。</p>
+</div>
+</div>
+</section>
+
+<div class="wrap"><!-- Google AdSense 預留位置（footer）：日後將廣告單位程式碼貼在此註解下方，
+     取代整個 .ad-slot 佔位區塊即可。請勿在此填寫未經核准的發佈商編號。 -->
+<div class="ad-slot ad-footer" data-ad-reserved="footer" role="complementary" aria-label="廣告預留位置：頁尾橫幅">
+<span class="ad-label">廣告位置</span><span class="ad-size">頁尾橫幅 · 建議 728 × 90 / 流動版 320 × 100</span></div>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="#top" aria-label="返回頁首">
+<span class="cube-scene" aria-hidden="true"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+<span>TEDDY GAMES<small>GAME PLATFORM</small></span></a>
+<p class="foot-about">匯集冒險、競技、學習與創意作品的遊戲平台。無需安裝，開啟瀏覽器即可暢玩。</p>
+</div>
+<nav aria-label="遊戲導覽"><h4>遊戲作品</h4><ul><li><a href="https://hkteddychan.github.io/teddy-games/canossia-school-adventure/">Canossia School Adventure</a></li><li><a href="https://hkteddychan.github.io/teddy-games/fps-arena/">FPS Arena</a></li><li><a href="https://hkteddychan.github.io/teddy-games/xdos/">XDOS</a></li><li><a href="https://hkteddychan.github.io/teddy-games/chinese-char-game/">Chinese Char Game</a></li><li><a href="https://hkteddychan.github.io/teddy-games/primary-math-practice/">Primary Math Practice</a></li><li><a href="https://hkteddychan.github.io/teddy-games/kids-portfolio/">Kids Portfolio</a></li></ul></nav>
+<nav aria-label="網站導覽"><h4>網站導覽</h4><ul><li><a href="#games">精選作品</a></li><li><a href="https://hkteddychan.github.io/teddy-games/">遊戲平台</a></li><li><a href="https://hkteddychan.github.io/teddy-games/#categories">分類</a></li><li><a href="https://hkteddychan.github.io/teddy-games/#about">關於平台</a></li>
+<li><a href="#privacy">私隱說明</a></li></ul></nav>
+</div>
+<div class="privacy-note" id="privacy">
+<h4>私隱說明</h4>
+<p>本站目前只會在你的瀏覽器本機儲存收藏清單與顯示偏好，不會收集個人資料。日後如加入廣告或其他第三方服務，本頁將同步更新相關說明與選擇。</p>
+</div>
+<div class="foot-bar">
+<span>© <span data-year>2026</span> Teddy Games. 保留所有權利。</span>
+<span>以瀏覽器暢玩 · 支援桌面與流動裝置</span>
+</div>
+</div>
+</footer>
+<button class="to-top" type="button" aria-label="返回頁首">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" crossorigin="anonymous"></script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rootEl = document.documentElement;
+
+/* theme toggle */
+var themeBtn = document.querySelector("[data-theme-toggle]");
+function syncThemeBtn(){
+  if(!themeBtn) return;
+  var light = rootEl.getAttribute("data-theme") === "light";
+  themeBtn.setAttribute("aria-label", light ? "切換至深色模式" : "切換至淺色模式");
+  themeBtn.innerHTML = light
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+}
+syncThemeBtn();
+if(themeBtn) themeBtn.addEventListener("click", function(){
+  var next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+  rootEl.setAttribute("data-theme", next);
+  try{ localStorage.setItem("teddy-games-theme", next); }catch(e){}
+  syncThemeBtn();
+});
+
+document.querySelectorAll("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
+
+/* toast */
+var toastEl = document.querySelector(".toast"), toastTimer = 0;
+window.teddyToast = function(msg){
+  if(!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+};
+
+/* scroll reveals */
+var revealEls = document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window && !reduced){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  revealEls.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 3, 2) * 90) + "ms";
+    io.observe(el);
+  });
+}else{
+  revealEls.forEach(function(el){ el.classList.add("in"); });
+}
+
+/* card tilt + glare */
+if(!reduced && window.matchMedia("(pointer: fine)").matches){
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove", function(ev){
+      card.style.transition = "border-color .25s, box-shadow .25s";
+      var r = card.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
+      card.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 7).toFixed(2) +
+        "deg) rotateY(" + ((px - 0.5) * 9).toFixed(2) + "deg) translateY(-4px)";
+      card.style.setProperty("--gx", (px * 100) + "%");
+      card.style.setProperty("--gy", (py * 100) + "%");
+    });
+    card.addEventListener("pointerleave", function(){
+      card.style.transition = ""; card.style.transform = "";
+    });
+  });
+  /* magnetic primary buttons */
+  document.querySelectorAll("[data-magnetic]").forEach(function(btn){
+    btn.addEventListener("pointermove", function(ev){
+      var r = btn.getBoundingClientRect();
+      btn.style.transform = "translate(" + ((ev.clientX - r.left - r.width/2) * .16).toFixed(1) +
+        "px," + ((ev.clientY - r.top - r.height/2) * .28).toFixed(1) + "px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+  });
+}
+
+/* favourites, shared across the portal and the hub on the same origin */
+var FAV_KEY = "teddy-games-favourites";
+function loadFavs(){
+  try{ return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); }catch(e){ return []; }
+}
+function saveFavs(list){
+  try{ localStorage.setItem(FAV_KEY, JSON.stringify(list)); }catch(e){}
+}
+var favs = loadFavs();
+window.teddyFavs = function(){ return favs.slice(); };
+document.querySelectorAll("[data-fav]").forEach(function(btn){
+  var key = btn.getAttribute("data-fav");
+  btn.setAttribute("aria-pressed", favs.indexOf(key) > -1 ? "true" : "false");
+  btn.addEventListener("click", function(){
+    var i = favs.indexOf(key);
+    if(i > -1){ favs.splice(i, 1); btn.setAttribute("aria-pressed","false");
+      window.teddyToast("已取消收藏"); }
+    else{ favs.push(key); btn.setAttribute("aria-pressed","true");
+      window.teddyToast("已加入收藏，下次更快找到它"); }
+    saveFavs(favs);
+    document.dispatchEvent(new CustomEvent("teddy:favs", {detail:{key:key}}));
+  });
+});
+
+/* copy / share link */
+document.querySelectorAll("[data-copy-link]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var url = window.location.href.split("#")[0];
+    function done(){ window.teddyToast("連結已複製，可以分享給朋友"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.teddyToast(url); });
+    }else{ window.teddyToast(url); }
+  });
+});
+
+/* back to top */
+var toTop = document.querySelector(".to-top");
+if(toTop){
+  window.addEventListener("scroll", function(){
+    toTop.classList.toggle("show", window.scrollY > 640);
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+  });
+}
+
+/* ---------------- Three.js hero scene ---------------- */
+var canvas = document.getElementById("hero3d");
+if(canvas && window.THREE){
+  try{ initHero(canvas); }catch(err){ canvas.remove(); }
+}else if(canvas){
+  canvas.remove();
+}
+
+function initHero(cv){
+  var renderer = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0a1122, 0.028);
+  var camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
+  camera.position.set(0, 1.6, 13.5);
+
+  scene.add(new THREE.AmbientLight(0xbfd4ff, 0.85));
+  var sun = new THREE.DirectionalLight(0xffffff, 1.5);
+  sun.position.set(6, 9, 7); scene.add(sun);
+  var glowA = new THREE.PointLight(0x38e1ff, 26, 30); glowA.position.set(-7, 3, 4); scene.add(glowA);
+  var glowB = new THREE.PointLight(0xff6ec7, 22, 30); glowB.position.set(7, -2, 4); scene.add(glowB);
+
+  var world = new THREE.Group(); scene.add(world);
+  var palette = [0x38e1ff, 0x8b7bff, 0xff6ec7, 0xffc857, 0x3dffb0, 0x5b8cff];
+  function mat(color, opts){
+    var o = {color:color, roughness:.38, metalness:.18, flatShading:true};
+    if(opts) for(var k in opts) o[k] = opts[k];
+    return new THREE.MeshStandardMaterial(o);
+  }
+
+  /* floating low-poly islands */
+  var islands = [];
+  var islandData = [
+    [-5.6, 1.5, -1.5, 1.25], [5.4, 2.1, -2.2, 1.05], [3.4, -2.3, -0.6, 0.85],
+    [-3.9, -2.5, -2.8, 0.95], [0.4, 3.1, -4.2, 0.8], [-7.4, -0.6, -4.6, 0.75],
+    [7.6, -0.9, -4.4, 0.8]
+  ];
+  islandData.forEach(function(d, i){
+    var g = new THREE.Group();
+    var rock = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.7, 7), mat(0x33477a));
+    rock.rotation.x = Math.PI; rock.position.y = -0.85; g.add(rock);
+    var top = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 0.92, 0.34, 7),
+      mat(i % 2 ? 0x1f9d7a : 0x27b98a));
+    g.add(top);
+    if(i % 3 === 0){
+      var crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.42),
+        mat(palette[i % palette.length], {emissive:palette[i % palette.length], emissiveIntensity:.55, roughness:.15}));
+      crystal.position.y = 0.72; crystal.name = "spin"; g.add(crystal);
+    }else{
+      var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.5, 6), mat(0x8a5a33));
+      trunk.position.y = 0.4; g.add(trunk);
+      var crown = new THREE.Mesh(new THREE.ConeGeometry(0.52, 1.15, 7),
+        mat(i % 2 ? 0x2fbf71 : 0xff8fb3));
+      crown.position.y = 1.12; g.add(crown);
+    }
+    g.position.set(d[0], d[1], d[2]);
+    g.scale.setScalar(d[3]);
+    g.userData = {baseY:d[1], phase:i * 1.37, speed:.55 + (i % 4) * .14};
+    world.add(g); islands.push(g);
+  });
+
+  /* orbit rings */
+  var rings = [];
+  [[0, .4, -3.4, 4.6, .5], [0, .4, -3.4, 5.7, -.32], [-5.6, 1.5, -1.5, 1.9, .9]].forEach(function(r, i){
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(r[3], 0.035, 10, 110),
+      mat(palette[i * 2 % palette.length], {emissive:palette[i * 2 % palette.length], emissiveIntensity:.8, roughness:.2}));
+    ring.position.set(r[0], r[1], r[2]);
+    ring.rotation.x = Math.PI / 2.4 + r[4] * .3;
+    ring.rotation.y = r[4];
+    world.add(ring); rings.push(ring);
+  });
+
+  /* drifting gems and spheres */
+  var gems = [];
+  for(var i = 0; i < 26; i++){
+    var geo = i % 3 === 0 ? new THREE.IcosahedronGeometry(.17, 0)
+            : i % 3 === 1 ? new THREE.OctahedronGeometry(.2)
+            : new THREE.SphereGeometry(.13, 14, 12);
+    var gem = new THREE.Mesh(geo, mat(palette[i % palette.length],
+      {emissive:palette[i % palette.length], emissiveIntensity:.38}));
+    gem.position.set((Math.random() - .5) * 17, (Math.random() - .5) * 8.4, -1 - Math.random() * 5);
+    gem.userData = {baseY:gem.position.y, phase:Math.random() * 6.28, spin:(Math.random() - .5) * 1.6};
+    world.add(gem); gems.push(gem);
+  }
+
+  /* particle field */
+  var pCount = 430, pPos = new Float32Array(pCount * 3);
+  for(var p = 0; p < pCount; p++){
+    pPos[p*3] = (Math.random() - .5) * 24;
+    pPos[p*3+1] = (Math.random() - .5) * 12;
+    pPos[p*3+2] = -2 - Math.random() * 8;
+  }
+  var pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+  var particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+    color:0xbfe3ff, size:.055, transparent:true, opacity:.85, depthWrite:false}));
+  world.add(particles);
+
+  /* polar grid floor */
+  var grid = new THREE.PolarGridHelper(9.5, 12, 6, 48, 0x38e1ff, 0x8b7bff);
+  grid.position.y = -4.1;
+  grid.material.transparent = true; grid.material.opacity = .16;
+  world.add(grid);
+
+  /* pointer parallax */
+  var targetX = 0, targetY = 0, hero = cv.parentElement;
+  hero.addEventListener("pointermove", function(ev){
+    var r = hero.getBoundingClientRect();
+    targetX = ((ev.clientX - r.left) / r.width - .5) * 2;
+    targetY = ((ev.clientY - r.top) / r.height - .5) * 2;
+  });
+  hero.addEventListener("pointerleave", function(){ targetX = 0; targetY = 0; });
+
+  /* click / tap burst */
+  var bursts = [];
+  hero.addEventListener("pointerdown", function(ev){
+    if(reduced || ev.target.closest("a,button,input")) return;
+    var r = hero.getBoundingClientRect();
+    var bx = ((ev.clientX - r.left) / r.width - .5) * 13;
+    var by = -((ev.clientY - r.top) / r.height - .5) * 7 + .6;
+    var n = 90, pos = new Float32Array(n * 3), vel = [];
+    for(var i = 0; i < n; i++){
+      pos[i*3] = bx; pos[i*3+1] = by; pos[i*3+2] = 0;
+      var a = Math.random() * Math.PI * 2, sp = .8 + Math.random() * 2.6;
+      vel.push([Math.cos(a) * sp, Math.sin(a) * sp, (Math.random() - .5) * 1.4]);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    var pts = new THREE.Points(geo, new THREE.PointsMaterial({
+      color:palette[Math.floor(Math.random() * palette.length)],
+      size:.11, transparent:true, opacity:1, depthWrite:false}));
+    world.add(pts);
+    bursts.push({pts:pts, vel:vel, life:0});
+  });
+
+  function resize(){
+    var w = hero.clientWidth, h = hero.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.position.z = w < 640 ? 17.5 : 13.5;
+    camera.updateProjectionMatrix();
+    if(reduced) renderer.render(scene, camera);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  if(reduced){
+    world.rotation.y = -.12;
+    renderer.render(scene, camera);
+    cv.classList.add("ready");
+    return;
+  }
+
+  var running = false, raf = 0, clock = new THREE.Clock(), visible = true;
+  function frame(){
+    if(!running) return;
+    raf = requestAnimationFrame(frame);
+    var t = clock.getElapsedTime();
+    islands.forEach(function(g){
+      g.position.y = g.userData.baseY + Math.sin(t * g.userData.speed + g.userData.phase) * .28;
+      g.rotation.y = Math.sin(t * .22 + g.userData.phase) * .16;
+      g.children.forEach(function(c){
+        if(c.name === "spin"){ c.rotation.y = t * 1.3; c.position.y = .72 + Math.sin(t * 1.8 + g.userData.phase) * .09; }
+      });
+    });
+    rings.forEach(function(ring, i){
+      ring.rotation.z = t * (i % 2 ? -.12 : .09);
+    });
+    gems.forEach(function(gem){
+      gem.position.y = gem.userData.baseY + Math.sin(t * .9 + gem.userData.phase) * .24;
+      gem.rotation.x += gem.userData.spin * .008;
+      gem.rotation.y += gem.userData.spin * .011;
+    });
+    particles.rotation.y = t * .014;
+    grid.rotation.y = t * .03;
+    /* reactive depth while scrolling away from the hero */
+    var depth = Math.min(window.scrollY / Math.max(hero.clientHeight, 1), 1);
+    world.position.y = depth * 1.7;
+    world.rotation.x = depth * .14;
+    camera.position.x += (targetX * 1.5 - camera.position.x) * .045;
+    camera.position.y += (1.6 - targetY * .9 - camera.position.y) * .045;
+    camera.lookAt(0, .25, 0);
+    /* bursts */
+    for(var b = bursts.length - 1; b >= 0; b--){
+      var burst = bursts[b];
+      burst.life += .016;
+      var arr = burst.pts.geometry.attributes.position.array;
+      for(var i = 0; i < burst.vel.length; i++){
+        arr[i*3] += burst.vel[i][0] * .016;
+        arr[i*3+1] += burst.vel[i][1] * .016;
+        arr[i*3+2] += burst.vel[i][2] * .016;
+        burst.vel[i][1] -= 1.5 * .016;
+      }
+      burst.pts.geometry.attributes.position.needsUpdate = true;
+      burst.pts.material.opacity = Math.max(0, 1 - burst.life / 1.15);
+      if(burst.life > 1.15){
+        world.remove(burst.pts);
+        burst.pts.geometry.dispose(); burst.pts.material.dispose();
+        bursts.splice(b, 1);
+      }
+    }
+    renderer.render(scene, camera);
+  }
+  function setRunning(on){
+    if(on && !running){ running = true; clock.start(); frame(); }
+    if(!on && running){ running = false; cancelAnimationFrame(raf); }
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      visible = entries[0].isIntersecting;
+      setRunning(visible && !document.hidden);
+    }, {threshold:.02}).observe(hero);
+  }else{
+    setRunning(true);
+  }
+  document.addEventListener("visibilitychange", function(){
+    setRunning(visible && !document.hidden);
+  });
+  cv.classList.add("ready");
+}
+})();
+</script>
+</body>
+</html>
