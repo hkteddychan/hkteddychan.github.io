@@ -393,6 +393,7 @@
 
   /* ---------- 渲染入口 ---------- */
   function render() {
+    clearInterval(playTimer); playTimer = null;
     var r = parseHash();
     var parts = r.parts; // ["app", "projects", slug, ...]
     viewAssets._open = viewAssets._open || null;
@@ -650,12 +651,12 @@
         if (ph) ph.style.left = "calc(" + pct + "% - 1px)";
         var m = Math.floor(t / 16 * 76);
         function pad(n) { return String(n).padStart(2, "0"); }
-        $("#player-time").textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60) + " / 01:16";
-        if (pct >= 100) { clearInterval(playTimer); player.classList.remove("is-playing"); btn.textContent = "播放"; $(".play-btn").textContent = "▶"; }
+        var pt = $("#player-time"); if (pt) pt.textContent = pad(Math.floor(m / 60)) + ":" + pad(m % 60) + " / 01:16";
+        if (pct >= 100) { clearInterval(playTimer); if (player) player.classList.remove("is-playing"); if (btn) btn.textContent = "播放"; var pb = $(".play-btn"); if (pb) pb.textContent = "▶"; }
       }, 500);
     } else if (ph) {
       ph.style.left = "0";
-      $("#player-time").textContent = "00:00 / 01:16";
+      var pt2 = $("#player-time"); if (pt2) pt2.textContent = "00:00 / 01:16";
     }
   }
 
